@@ -1,0 +1,170 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--light-blue) 0%, #f0f9ff 100%);
+}
+
+.login-content {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 3rem;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.login-card {
+  max-width: 450px;
+}
+
+.login-form {
+  margin-bottom: 2rem;
+}
+
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field input {
+  padding-right: 3rem;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-light);
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: color 0.3s;
+}
+
+.password-toggle:hover {
+  color: var(--primary-blue);
+}
+
+.full-width {
+  width: 100%;
+}
+
+.login-footer {
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-gray);
+}
+
+.login-footer p {
+  margin-bottom: 1rem;
+  color: var(--text-light);
+}
+
+.register-link {
+  color: var(--primary-blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+}
+
+.help-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  align-items: center;
+}
+
+.help-links a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.help-links a:hover {
+  color: var(--primary-blue);
+  text-decoration: underline;
+}
+
+.help-links span {
+  color: var(--border-gray);
+}
+
+.login-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-card {
+  padding: 1.5rem;
+}
+
+.info-card h3 {
+  color: var(--primary-blue);
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.info-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.info-card ul li {
+  margin-bottom: 0.5rem;
+  color: var(--text-dark);
+  font-size: 0.9rem;
+}
+
+.info-card ul li strong {
+  color: var(--primary-blue);
+}
+
+/* Hide password reveal buttons in IE/Edge */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+input[type="text"]::-ms-reveal,
+input[type="text"]::-ms-clear {
+  display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .login-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .login-container {
+    padding: 1rem;
+  }
+  
+  .help-links {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .help-links span {
+    display: none;
+  }
+}

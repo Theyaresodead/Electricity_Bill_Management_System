@@ -1,0 +1,144 @@
+<div class="complaints-page">
+  <app-header [showUserMenu]="true"></app-header>
+  
+  <div class="complaints-container">
+    <div class="complaints-content">
+      <!-- Header Section -->
+      <div class="complaints-header">
+        <div class="header-card gov-card">
+          <div class="header-content">
+            <div class="header-icon">🎧</div>
+            <div class="header-text">
+              <h1>Complaint Management</h1>
+              <p>Track and manage your service complaints</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Section -->
+      <div class="search-section gov-card">
+        <h3>Track Complaint Status</h3>
+        <div class="search-form">
+          <div class="gov-form-field">
+            <label for="searchId">Complaint ID</label>
+            <input 
+              id="searchId"
+              type="text" 
+              [(ngModel)]="searchComplaintId" 
+              placeholder="Enter complaint ID (e.g., C001)">
+          </div>
+          <button class="gov-btn gov-btn-primary" (click)="searchComplaint()">
+            <mat-icon>search</mat-icon>
+            Search
+          </button>
+        </div>
+        
+        <!-- Search Result -->
+        <div *ngIf="searchResult" class="search-result">
+          <div class="result-card">
+            <div class="result-header">
+              <h4>Complaint Details</h4>
+              <span class="status-badge" [class]="'status-' + searchResult.status?.toLowerCase()">
+                {{searchResult.status}}
+              </span>
+            </div>
+            <div class="result-details">
+              <div class="detail-item">
+                <span class="label">Complaint ID:</span>
+                <span class="value">{{searchResult.complaintId}}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Type:</span>
+                <span class="value">{{searchResult.type}}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Description:</span>
+                <span class="value">{{searchResult.description}}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Created:</span>
+                <span class="value">{{searchResult.createdAt | date:'dd/MM/yyyy HH:mm'}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complaints History -->
+      <div class="history-section gov-card">
+        <h3>Your Complaints History</h3>
+        <div class="table-container">
+          <table class="gov-table">
+            <thead>
+              <tr>
+                <th>Complaint ID</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Created Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let complaint of complaints">
+                <td>{{complaint.complaintId}}</td>
+                <td>{{complaint.type}}</td>
+                <td class="description">{{complaint.description}}</td>
+                <td>{{complaint.createdAt | date:'dd/MM/yyyy'}}</td>
+                <td>
+                  <span class="status-badge" [class]="'status-' + complaint.status?.toLowerCase()">
+                    {{complaint.status}}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div *ngIf="complaints.length === 0" class="no-complaints">
+            <mat-icon>support_agent</mat-icon>
+            <h3>No Complaints Found</h3>
+            <p>You haven't registered any complaints yet</p>
+            <button class="gov-btn gov-btn-primary" routerLink="/register-complaint">
+              <mat-icon>add</mat-icon>
+              Register New Complaint
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="actions-section">
+        <div class="actions-grid">
+          <div class="action-card gov-card">
+            <mat-icon>add_circle</mat-icon>
+            <h4>New Complaint</h4>
+            <p>Register a new service complaint</p>
+            <button class="gov-btn gov-btn-primary" routerLink="/register-complaint">
+              Register Complaint
+            </button>
+          </div>
+          
+          <div class="action-card gov-card">
+            <mat-icon>phone</mat-icon>
+            <h4>24x7 Helpline</h4>
+            <p>Call for immediate assistance</p>
+            <button class="gov-btn gov-btn-secondary">
+              Call 1912
+            </button>
+          </div>
+          
+          <div class="action-card gov-card">
+            <mat-icon>email</mat-icon>
+            <h4>Email Support</h4>
+            <p>Send us your queries via email</p>
+            <button class="gov-btn gov-btn-secondary">
+              Email Support
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <app-footer></app-footer>
+</div>

@@ -1,0 +1,11 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Lightning bolt -->
+  <path d="M28 4L16 24H24L20 44L32 24H24L28 4Z" fill="#FF6B35" stroke="#FF4500" stroke-width="2"/>
+  <!-- Circle background -->
+  <circle cx="24" cy="24" r="22" fill="none" stroke="#667EEA" stroke-width="2"/>
+  <!-- Power lines -->
+  <line x1="4" y1="12" x2="12" y2="12" stroke="#667EEA" stroke-width="2"/>
+  <line x1="36" y1="12" x2="44" y2="12" stroke="#667EEA" stroke-width="2"/>
+  <line x1="4" y1="36" x2="12" y2="36" stroke="#667EEA" stroke-width="2"/>
+  <line x1="36" y1="36" x2="44" y2="36" stroke="#667EEA" stroke-width="2"/>
+</svg>

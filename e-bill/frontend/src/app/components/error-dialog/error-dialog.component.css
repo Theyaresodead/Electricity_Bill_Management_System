@@ -1,0 +1,18 @@
+.error-dialog {
+  padding: 20px;
+  text-align: center;
+}
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.error-icon {
+  color: #f44336;
+  font-size: 32px;
+}
+.dialog-content {
+  margin-bottom: 20px;
+}

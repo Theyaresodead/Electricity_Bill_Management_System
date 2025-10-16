@@ -1,0 +1,179 @@
+<div class="bills-page">
+  <app-header [showUserMenu]="true"></app-header>
+  
+  <div class="bills-container">
+    <div class="bills-content">
+      <!-- Header Section -->
+      <div class="bills-header">
+        <div class="header-card gov-card">
+          <div class="header-content">
+            <div class="header-icon">📄</div>
+            <div class="header-text">
+              <h1>Bill Management</h1>
+              <p>View and manage your electricity bills</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters Section -->
+      <div class="filters-section gov-card">
+        <h3>Filter Bills</h3>
+        <div class="filter-row">
+          <div class="gov-form-field">
+            <label for="startDate">Start Date</label>
+            <input 
+              id="startDate"
+              type="date" 
+              [(ngModel)]="startDate" 
+              (change)="loadBills()">
+          </div>
+          <div class="gov-form-field">
+            <label for="endDate">End Date</label>
+            <input 
+              id="endDate"
+              type="date" 
+              [(ngModel)]="endDate" 
+              (change)="loadBills()">
+          </div>
+          <div class="filter-actions">
+            <button class="gov-btn gov-btn-secondary" (click)="clearFilters()">
+              <mat-icon>clear</mat-icon>
+              Clear Filters
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bills Summary -->
+      <div class="summary-section" *ngIf="selectedBills.length > 0">
+        <div class="summary-card gov-card">
+          <div class="summary-content">
+            <div class="summary-info">
+              <span class="selected-count">{{selectedBills.length}} bills selected</span>
+              <span class="total-amount">Total: ₹{{getTotalAmount()}}</span>
+            </div>
+            <button class="gov-btn gov-btn-primary" (click)="proceedToPayment()">
+              <mat-icon>payment</mat-icon>
+              Proceed to Payment
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bills Table -->
+      <div class="table-section gov-card">
+        <div class="table-header">
+          <h3>Bills History</h3>
+          <div class="table-actions">
+            <label class="select-all">
+              <input 
+                type="checkbox" 
+                [checked]="isAllSelected()" 
+                (change)="toggleAll($event.target)">
+              Select All Unpaid
+            </label>
+          </div>
+        </div>
+        
+        <div class="table-container">
+          <table class="gov-table">
+            <thead>
+              <tr>
+                <th>Select</th>
+                <th>Bill Number</th>
+                <th>Billing Period</th>
+                <th>Due Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let bill of bills" [class.selected]="selectedBills.includes(bill.id)">
+                <td>
+                  <input 
+                    type="checkbox" 
+                    [checked]="selectedBills.includes(bill.id)"
+                    [disabled]="bill.status === 'PAID'"
+                    (change)="toggleBill(bill.id)">
+                </td>
+                <td>{{bill.billNumber}}</td>
+                <td>{{bill.billingPeriod}}</td>
+                <td>{{bill.dueDate | date:'dd/MM/yyyy'}}</td>
+                <td class="amount">₹{{bill.amount}}</td>
+                <td>
+                  <span class="status-badge" [class]="'status-' + bill.status.toLowerCase()">
+                    {{bill.status}}
+                  </span>
+                </td>
+                <td>
+                  <div class="action-buttons">
+                    <button 
+                      class="action-btn download-btn" 
+                      (click)="downloadBill(bill)"
+                      title="Download Bill">
+                      <mat-icon>download</mat-icon>
+                    </button>
+                    <button 
+                      *ngIf="bill.status === 'PAID'" 
+                      class="action-btn invoice-btn"
+                      (click)="generateInvoice(bill)"
+                      title="Generate Invoice">
+                      <mat-icon>receipt</mat-icon>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div *ngIf="bills.length === 0" class="no-bills">
+            <mat-icon>receipt_long</mat-icon>
+            <h3>No Bills Found</h3>
+            <p>No bills available for the selected period</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bill Statistics -->
+      <div class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-card gov-card">
+            <div class="stat-icon paid">📊</div>
+            <div class="stat-info">
+              <h4>Total Bills</h4>
+              <span class="stat-value">{{bills.length}}</span>
+            </div>
+          </div>
+          
+          <div class="stat-card gov-card">
+            <div class="stat-icon unpaid">💰</div>
+            <div class="stat-info">
+              <h4>Unpaid Bills</h4>
+              <span class="stat-value">{{getUnpaidBillsCount()}}</span>
+            </div>
+          </div>
+          
+          <div class="stat-card gov-card">
+            <div class="stat-icon paid">✅</div>
+            <div class="stat-info">
+              <h4>Paid Bills</h4>
+              <span class="stat-value">{{getPaidBillsCount()}}</span>
+            </div>
+          </div>
+          
+          <div class="stat-card gov-card">
+            <div class="stat-icon total">💳</div>
+            <div class="stat-info">
+              <h4>Total Amount</h4>
+              <span class="stat-value">₹{{getTotalBillAmount()}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <app-footer></app-footer>
+</div>

@@ -1,0 +1,666 @@
+<div class="admin-page">
+  <app-header [showUserMenu]="true"></app-header>
+  
+  <div class="admin-container">
+    <div class="admin-content">
+      <!-- Header Section -->
+      <div class="admin-header">
+        <div class="header-card gov-card">
+          <div class="header-content">
+            <div class="header-icon">⚙️</div>
+            <div class="header-text">
+              <h1>Admin Panel</h1>
+              <p>Manage customers, bills, and complaints</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="admin-tabs">
+        <div class="tab-buttons">
+          <button class="tab-btn" [class.active]="activeTab === 'customers'" (click)="showTab('customers')">
+            <mat-icon>people</mat-icon>
+            Customers
+          </button>
+          <button class="tab-btn" [class.active]="activeTab === 'bills'" (click)="showTab('bills')">
+            <mat-icon>receipt_long</mat-icon>
+            Bills
+          </button>
+          <button class="tab-btn" [class.active]="activeTab === 'complaints'" (click)="showTab('complaints')">
+            <mat-icon>support_agent</mat-icon>
+            Complaints
+          </button>
+        </div>
+
+        <!-- Customers Tab -->
+        <div class="tab-content" [class.active]="activeTab === 'customers'">
+          <div class="section-header">
+            <h2>Customer Management</h2>
+            <div class="header-actions">
+              <button class="gov-btn gov-btn-secondary" (click)="showAddCustomer = !showAddCustomer">
+                <mat-icon>person_add</mat-icon>
+                Add Customer
+              </button>
+            </div>
+          </div>
+
+          <!-- Search and Filter Section -->
+          <div class="search-filter-section gov-card">
+            <h3>Search & Filter Customers</h3>
+            <div class="search-row">
+              <div class="gov-form-field">
+                <label>Search by ID, Consumer Number, or Name</label>
+                <input type="text" [(ngModel)]="searchQuery" placeholder="Enter search term..." (input)="searchCustomers()">
+              </div>
+              <div class="gov-form-field">
+                <label>Electrical Section</label>
+                <select [(ngModel)]="filterSection" (change)="filterCustomers()">
+                  <option value="">All Sections</option>
+                  <option value="Office">Office</option>
+                  <option value="Region">Region</option>
+                </select>
+              </div>
+              <div class="gov-form-field">
+                <label>Customer Type</label>
+                <select [(ngModel)]="filterType" (change)="filterCustomers()">
+                  <option value="">All Types</option>
+                  <option value="RESIDENTIAL">Residential</option>
+                  <option value="COMMERCIAL">Commercial</option>
+                </select>
+              </div>
+              <div class="filter-actions">
+                <button class="gov-btn gov-btn-secondary" (click)="clearFilters()">
+                  <mat-icon>clear</mat-icon>
+                  Clear
+                </button>
+                <button class="gov-btn gov-btn-primary" (click)="searchAndEditCustomer()">
+                  <mat-icon>search</mat-icon>
+                  Search & Edit
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Customer Form -->
+          <div *ngIf="showAddCustomer" class="form-section gov-card">
+            <h3>Add New Customer</h3>
+            <form (ngSubmit)="addCustomer()" class="admin-form">
+              <div class="form-row">
+                <div class="gov-form-field">
+                  <label>Consumer Number *</label>
+                  <input type="text" [(ngModel)]="newCustomer.consumerNumber" name="consumerNumber" 
+                         required maxlength="13" (input)="validateConsumerNumber($event)">
+                  <div class="error-message" *ngIf="consumerNumberError">{{consumerNumberError}}</div>
+                </div>
+                <div class="gov-form-field">
+                  <label>Full Name *</label>
+                  <input type="text" [(ngModel)]="newCustomer.fullName" name="fullName" 
+                         required (input)="validateName($event)">
+                  <div class="error-message" *ngIf="nameError">{{nameError}}</div>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="gov-form-field">
+                  <label>Email *</label>
+                  <input type="email" [(ngModel)]="newCustomer.email" name="email" required>
+                </div>
+                <div class="gov-form-field">
+                  <label>Mobile Number *</label>
+                  <input type="text" [(ngModel)]="newCustomer.mobileNumber" name="mobileNumber" 
+                         required maxlength="10" (input)="validateMobile($event)">
+                  <div class="error-message" *ngIf="mobileError">{{mobileError}}</div>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="gov-form-field">
+                  <label>Customer Type *</label>
+                  <select [(ngModel)]="newCustomer.customerType" name="customerType" required>
+                    <option value="RESIDENTIAL">Residential</option>
+                    <option value="COMMERCIAL">Commercial</option>
+                  </select>
+                </div>
+                <div class="gov-form-field">
+                  <label>Electrical Section *</label>
+                  <select [(ngModel)]="newCustomer.electricalSection" name="electricalSection" required>
+                    <option value="Office">Office</option>
+                    <option value="Region">Region</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="gov-form-field">
+                  <label>User ID *</label>
+                  <input type="text" [(ngModel)]="newCustomer.userId" name="userId" required>
+                </div>
+                <div class="gov-form-field">
+                  <label>Password *</label>
+                  <input type="password" [(ngModel)]="newCustomer.password" name="password" required>
+                </div>
+              </div>
+              
+              <div class="gov-form-field">
+                <label>Address *</label>
+                <textarea [(ngModel)]="newCustomer.address" name="address" required rows="3"></textarea>
+              </div>
+              
+              <div class="form-actions">
+                <button type="submit" class="gov-btn gov-btn-primary">Add Customer</button>
+                <button type="button" class="gov-btn gov-btn-secondary" (click)="showAddCustomer = false">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Edit Customer Form -->
+          <div *ngIf="showEditCustomer && editingCustomer" class="form-section gov-card">
+            <h3>Update Customer Details</h3>
+            <form (ngSubmit)="updateCustomer()" class="admin-form">
+              <div class="form-row">
+                <div class="gov-form-field">
+                  <label>Customer ID (Read-only)</label>
+                  <input type="text" [value]="editingCustomer.id" readonly class="readonly-field">
+                </div>
+                <div class="gov-form-field">
+                  <label>Consumer Number (Read-only)</label>
+                  <input type="text" [value]="editingCustomer.consumerNumber" readonly class="readonly-field">
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="gov-form-field">
+                  <label>Full Name *</label>
+                  <input type="text" [(ngModel)]="editingCustomer.fullName" name="fullName" required>
+                </div>
+                <div class="gov-form-field">
+                  <label>Email *</label>
+                  <input type="email" [(ngModel)]="editingCustomer.email" name="email" required>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="gov-form-field">
+                  <label>Mobile Number *</label>
+                  <input type="text" [(ngModel)]="editingCustomer.mobileNumber" name="mobileNumber" required>
+                </div>
+                <div class="gov-form-field">
+                  <label>Customer Type *</label>
+                  <select [(ngModel)]="editingCustomer.customerType" name="customerType" required>
+                    <option value="RESIDENTIAL">Residential</option>
+                    <option value="COMMERCIAL">Commercial</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="gov-form-field">
+                <label>Address *</label>
+                <textarea [(ngModel)]="editingCustomer.address" name="address" required rows="3"></textarea>
+              </div>
+              
+              <div class="form-actions">
+                <button type="submit" class="gov-btn gov-btn-primary">Update</button>
+                <button type="button" class="gov-btn gov-btn-secondary" (click)="showEditCustomer = false">Back</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Customers Table -->
+          <div class="table-section gov-card">
+            <h3>Customers List ({{customers.length}} total)</h3>
+            <div class="table-container">
+              <table class="gov-table">
+                <thead>
+                  <tr>
+                    <th>Consumer Number</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let customer of paginatedCustomers">
+                    <td>{{customer.consumerNumber}}</td>
+                    <td>{{customer.fullName}}</td>
+                    <td>{{customer.email}}</td>
+                    <td>
+                      <span class="status-badge" [class]="'status-' + customer.connectionStatus?.toLowerCase()">
+                        {{customer.connectionStatus}}
+                      </span>
+                    </td>
+                    <td>
+                      <div class="action-buttons">
+                        <button class="action-btn" (click)="editCustomer(customer)" title="Edit">
+                          <mat-icon>edit</mat-icon>
+                        </button>
+                        <button class="action-btn disconnect-btn" 
+                                (click)="confirmDisconnectReconnect(customer, customer.connectionStatus === 'ACTIVE' ? 'Disconnect' : 'Reconnect')"
+                                [title]="customer.connectionStatus === 'ACTIVE' ? 'Disconnect' : 'Reconnect'">
+                          <mat-icon>{{customer.connectionStatus === 'ACTIVE' ? 'power_off' : 'power'}}</mat-icon>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination" *ngIf="totalPages > 1">
+              <button class="page-btn" (click)="previousPage()" [disabled]="currentPage === 1">
+                <mat-icon>chevron_left</mat-icon>
+              </button>
+              <button *ngFor="let page of pageNumbers" 
+                      class="page-btn" 
+                      [class.active]="page === currentPage"
+                      (click)="goToPage(page)">
+                {{page}}
+              </button>
+              <button class="page-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
+                <mat-icon>chevron_right</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bills Tab -->
+        <div class="tab-content" [class.active]="activeTab === 'bills'">
+          <div class="section-header">
+            <h2>Bill Management</h2>
+            <div class="header-actions">
+              <button class="gov-btn gov-btn-primary" (click)="showAddBill = !showAddBill">
+                <mat-icon>add</mat-icon>
+                Add Bill
+              </button>
+              <button class="gov-btn gov-btn-secondary" (click)="showBillHistory = !showBillHistory">
+                <mat-icon>history</mat-icon>
+                View Bill History
+              </button>
+            </div>
+          </div>
+
+          <!-- Bill History Search -->
+          <div *ngIf="showBillHistory" class="search-section gov-card">
+            <h3>Search Customer for Bill History</h3>
+            <div class="search-row">
+              <div class="gov-form-field">
+                <label>Customer ID or Consumer Number</label>
+                <input type="text" [(ngModel)]="billSearchQuery" placeholder="Enter Customer ID or Consumer Number">
+              </div>
+              <button class="gov-btn gov-btn-primary" (click)="searchCustomerForBills()">
+                <mat-icon>search</mat-icon>
+                Search
+              </button>
+            </div>
+            
+            <!-- Bill History Results -->
+            <div *ngIf="billHistoryCustomer" class="bill-history-section">
+              <h4>Bill History for {{billHistoryCustomer.fullName}} ({{billHistoryCustomer.consumerNumber}})</h4>
+              
+              <!-- Bill Filters -->
+              <div class="filter-row">
+                <div class="gov-form-field">
+                  <label>Status Filter</label>
+                  <select [(ngModel)]="billStatusFilter" (change)="applyBillFilters()">
+                    <option value="">All Status</option>
+                    <option value="PAID">Paid</option>
+                    <option value="UNPAID">Unpaid</option>
+                  </select>
+                </div>
+                <div class="gov-form-field">
+                  <label>Period Filter</label>
+                  <input type="text" [(ngModel)]="billPeriodFilter" placeholder="e.g., 2024" (input)="applyBillFilters()">
+                </div>
+                <button class="gov-btn gov-btn-secondary" (click)="exportBillHistory()">
+                  <mat-icon>download</mat-icon>
+                  Export CSV
+                </button>
+              </div>
+              
+              <!-- Bill History Table -->
+              <div class="table-container">
+                <table class="gov-table">
+                  <thead>
+                    <tr>
+                      <th>Bill ID</th>
+                      <th>Billing Period</th>
+                      <th>Bill Date</th>
+                      <th>Due Date</th>
+                      <th>Amount</th>
+                      <th>Late Fee</th>
+                      <th>Status</th>
+                      <th>Payment Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let bill of customerBills">
+                      <td>{{bill.billId}}</td>
+                      <td>{{bill.billingPeriod}}</td>
+                      <td>{{bill.billDate | date:'dd/MM/yyyy'}}</td>
+                      <td>{{bill.dueDate | date:'dd/MM/yyyy'}}</td>
+                      <td>₹{{bill.amount}}</td>
+                      <td>₹{{bill.lateFee || 0}}</td>
+                      <td>
+                        <span class="status-badge" [class]="'status-' + bill.status?.toLowerCase()">
+                          {{bill.status}}
+                        </span>
+                      </td>
+                      <td>{{bill.paymentDate ? (bill.paymentDate | date:'dd/MM/yyyy') : 'N/A'}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Bill Form -->
+          <div *ngIf="showAddBill" class="form-section gov-card">
+            <h3>Generate New Bill</h3>
+            <div class="error-message" *ngIf="billError">{{billError}}</div>
+            <form (ngSubmit)="addBill()" class="admin-form">
+              <div class="form-row">
+                <div class="gov-form-field">
+                  <label>Consumer Number *</label>
+                  <input type="text" [(ngModel)]="newBill.consumerNumber" name="consumerNumber" required>
+                </div>
+                <div class="gov-form-field">
+                  <label>Billing Period *</label>
+                  <input type="text" [(ngModel)]="newBill.billingPeriod" name="billingPeriod" 
+                         placeholder="e.g., Jan 2024" required>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="gov-form-field">
+                  <label>Bill Date *</label>
+                  <input type="date" [(ngModel)]="newBill.billDate" name="billDate" required>
+                </div>
+                <div class="gov-form-field">
+                  <label>Due Date *</label>
+                  <input type="date" [(ngModel)]="newBill.dueDate" name="dueDate" required>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="gov-form-field">
+                  <label>Disconnection Date</label>
+                  <input type="date" [(ngModel)]="newBill.disconnectionDate" name="disconnectionDate">
+                </div>
+                <div class="gov-form-field">
+                  <label>Bill Amount *</label>
+                  <input type="number" [(ngModel)]="newBill.amount" name="amount" required min="0" step="0.01">
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="gov-form-field">
+                  <label>Late Fee</label>
+                  <input type="number" [(ngModel)]="newBill.lateFee" name="lateFee" min="0" step="0.01">
+                </div>
+                <div class="gov-form-field">
+                  <label>Status *</label>
+                  <select [(ngModel)]="newBill.status" name="status" required>
+                    <option value="UNPAID">Unpaid</option>
+                    <option value="PAID">Paid</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="form-actions">
+                <button type="submit" class="gov-btn gov-btn-primary">Save Bill</button>
+                <button type="button" class="gov-btn gov-btn-secondary" (click)="showAddBill = false">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Bills Table -->
+          <div class="table-section gov-card">
+            <h3>Bills List</h3>
+            <div class="table-container">
+              <table class="gov-table">
+                <thead>
+                  <tr>
+                    <th>Bill ID</th>
+                    <th>Consumer Number</th>
+                    <th>Billing Period</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let bill of bills">
+                    <td>{{bill.billId || bill.billNumber}}</td>
+                    <td>{{bill.consumerNumber}}</td>
+                    <td>{{bill.billingPeriod}}</td>
+                    <td>₹{{bill.amount}}</td>
+                    <td>
+                      <span class="status-badge" [class]="'status-' + bill.status?.toLowerCase()">
+                        {{bill.status}}
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complaints Tab -->
+        <div class="tab-content" [class.active]="activeTab === 'complaints'">
+          <div class="section-header">
+            <h2>Complaint Management</h2>
+            <div class="header-actions">
+              <button class="gov-btn gov-btn-secondary" (click)="exportComplaints()" *ngIf="filteredComplaints.length > 0">
+                <mat-icon>download</mat-icon>
+                Export CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Search and Filter Section -->
+          <div class="search-filter-section gov-card">
+            <h3>Search & Filter Complaints</h3>
+            <div class="complaint-search-form">
+              <div class="search-row">
+                <div class="gov-form-field">
+                  <label>Customer ID or Consumer Number</label>
+                  <input type="text" [(ngModel)]="complaintSearchCriteria.customerId" 
+                         placeholder="Enter Customer ID or Consumer Number" (input)="searchComplaints()">
+                </div>
+                <div class="gov-form-field">
+                  <label>Complaint ID</label>
+                  <input type="text" [(ngModel)]="complaintSearchCriteria.complaintId" 
+                         placeholder="Enter Complaint ID" (input)="searchComplaints()">
+                </div>
+                <div class="gov-form-field">
+                  <label>Complaint Type</label>
+                  <select [(ngModel)]="complaintSearchCriteria.complaintType" (change)="searchComplaints()">
+                    <option value="">All Types</option>
+                    <option value="BILLING">Billing Issue</option>
+                    <option value="SERVICE_INTERRUPTION">Service Interruption</option>
+                    <option value="CONNECTION">Connection</option>
+                    <option value="METER_READING">Meter Reading</option>
+                    <option value="OTHER">Other</option>
+                  </select>
+                </div>
+                <div class="gov-form-field">
+                  <label>Status</label>
+                  <select [(ngModel)]="complaintSearchCriteria.status" (change)="searchComplaints()">
+                    <option value="">All Status</option>
+                    <option value="OPEN">Open</option>
+                    <option value="IN_PROGRESS">In Progress</option>
+                    <option value="RESOLVED">Resolved</option>
+                  </select>
+                </div>
+              </div>
+              <div class="search-actions">
+                <button class="gov-btn gov-btn-secondary" (click)="clearComplaintFilters()">
+                  <mat-icon>clear</mat-icon>
+                  Clear Filters
+                </button>
+                <button class="gov-btn gov-btn-primary" (click)="searchComplaints()">
+                  <mat-icon>search</mat-icon>
+                  Search
+                </button>
+              </div>
+            </div>
+            
+            <!-- Validation Error -->
+            <div *ngIf="complaintSearchError" class="error-message">
+              {{complaintSearchError}}
+            </div>
+          </div>
+
+          <!-- Complaint Details Modal -->
+          <div *ngIf="selectedComplaint" class="complaint-details-section gov-card">
+            <h3>Complaint Details - {{selectedComplaint.complaintId}}</h3>
+            <div class="complaint-details">
+              <div class="details-grid">
+                <div class="detail-item">
+                  <label>Complaint ID:</label>
+                  <span>{{selectedComplaint.complaintId}}</span>
+                </div>
+                <div class="detail-item">
+                  <label>Customer ID:</label>
+                  <span>{{selectedComplaint.customerId}}</span>
+                </div>
+                <div class="detail-item">
+                  <label>Consumer Number:</label>
+                  <span>{{selectedComplaint.consumerNumber}}</span>
+                </div>
+                <div class="detail-item">
+                  <label>Complaint Type:</label>
+                  <span>{{selectedComplaint.complaintType}}</span>
+                </div>
+                <div class="detail-item">
+                  <label>Date Submitted:</label>
+                  <span>{{selectedComplaint.dateSubmitted | date:'dd/MM/yyyy'}}</span>
+                </div>
+                <div class="detail-item">
+                  <label>Current Status:</label>
+                  <span class="status-badge" [class]="'status-' + selectedComplaint.status.toLowerCase()">
+                    {{selectedComplaint.status}}
+                  </span>
+                </div>
+                <div class="detail-item full-width">
+                  <label>Description:</label>
+                  <span>{{selectedComplaint.description}}</span>
+                </div>
+              </div>
+              
+              <!-- Update Status Form -->
+              <div class="status-update-form">
+                <h4>Update Complaint Status</h4>
+                <div class="form-row">
+                  <div class="gov-form-field">
+                    <label>New Status *</label>
+                    <select [(ngModel)]="statusUpdateForm.status" required>
+                      <option value="OPEN">Open</option>
+                      <option value="IN_PROGRESS">In Progress</option>
+                      <option value="RESOLVED">Resolved</option>
+                    </select>
+                  </div>
+                  <div class="gov-form-field" *ngIf="statusUpdateForm.status === 'IN_PROGRESS'">
+                    <label>Assign to SME</label>
+                    <select [(ngModel)]="statusUpdateForm.assignedTo">
+                      <option value="">Select SME</option>
+                      <option *ngFor="let sme of availableSMEs" [value]="sme.id">
+                        {{sme.name}} ({{sme.specialization}}) - Workload: {{sme.workload}}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <div class="gov-form-field">
+                  <label>Notes</label>
+                  <textarea [(ngModel)]="statusUpdateForm.notes" rows="3" 
+                            placeholder="Add notes about status change..."></textarea>
+                </div>
+                <div class="form-actions">
+                  <button class="gov-btn gov-btn-primary" (click)="updateComplaintStatus()">
+                    <mat-icon>update</mat-icon>
+                    Update Status
+                  </button>
+                  <button class="gov-btn gov-btn-secondary" (click)="selectedComplaint = null">
+                    <mat-icon>close</mat-icon>
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Complaints Table -->
+          <div class="table-section gov-card">
+            <h3>Complaints List ({{filteredComplaints.length}} found)</h3>
+            <div *ngIf="filteredComplaints.length === 0" class="no-data">
+              <mat-icon>search_off</mat-icon>
+              <h4>No complaints found</h4>
+              <p>Try adjusting your search criteria</p>
+            </div>
+            <div *ngIf="filteredComplaints.length > 0" class="table-container">
+              <table class="gov-table">
+                <thead>
+                  <tr>
+                    <th>Complaint ID</th>
+                    <th>Customer ID</th>
+                    <th>Consumer Number</th>
+                    <th>Type</th>
+                    <th>Date Submitted</th>
+                    <th>Status</th>
+                    <th>Last Updated</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let complaint of paginatedComplaintsList">
+                    <td>{{complaint.complaintId}}</td>
+                    <td>{{complaint.customerId}}</td>
+                    <td>{{complaint.consumerNumber}}</td>
+                    <td>{{complaint.complaintType}}</td>
+                    <td>{{complaint.dateSubmitted | date:'dd/MM/yyyy'}}</td>
+                    <td>
+                      <span class="status-badge" [class]="'status-' + complaint.status.toLowerCase()">
+                        {{complaint.status}}
+                      </span>
+                    </td>
+                    <td>{{complaint.lastUpdated | date:'dd/MM/yyyy'}}</td>
+                    <td>
+                      <div class="action-buttons">
+                        <button class="action-btn" (click)="viewComplaintDetails(complaint)" title="View Details">
+                          <mat-icon>visibility</mat-icon>
+                        </button>
+                        <button class="action-btn" (click)="quickStatusUpdate(complaint)" title="Quick Update">
+                          <mat-icon>edit</mat-icon>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <!-- Pagination for Complaints -->
+            <div class="pagination" *ngIf="totalComplaintPages > 1">
+              <button class="page-btn" (click)="previousComplaintPage()" [disabled]="currentComplaintPage === 1">
+                <mat-icon>chevron_left</mat-icon>
+              </button>
+              <button *ngFor="let page of complaintPageNumbers" 
+                      class="page-btn" 
+                      [class.active]="page === currentComplaintPage"
+                      (click)="goToComplaintPage(page)">
+                {{page}}
+              </button>
+              <button class="page-btn" (click)="nextComplaintPage()" [disabled]="currentComplaintPage === totalComplaintPages">
+                <mat-icon>chevron_right</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <app-footer></app-footer>
+</div>

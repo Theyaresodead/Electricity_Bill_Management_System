@@ -1,0 +1,42 @@
+<div class="feedback-list-container">
+  <!-- Navigation Bar -->
+  <mat-toolbar class="navbar">
+    <div class="nav-content">
+      <div class="nav-left">
+        <button mat-icon-button (click)="goBack()" title="Go Back">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <button mat-icon-button (click)="navigateToHome()">
+          <mat-icon>home</mat-icon>
+        </button>
+        <img src="assets/logo.svg" alt="E-Bill Logo" class="logo-image">
+      </div>
+      <div class="nav-center">
+        <span class="project-title">Electricity Management System</span>
+      </div>
+    </div>
+  </mat-toolbar>
+
+  <!-- Feedback List -->
+  <div class="content-container">
+    <h2 class="page-title">Customer Feedbacks</h2>
+    
+    <div class="feedbacks-grid" *ngIf="feedbacks.length > 0">
+      <mat-card *ngFor="let feedback of feedbacks" class="feedback-card">
+        <mat-card-header>
+          <mat-card-title>{{feedback.customerName}}</mat-card-title>
+          <mat-card-subtitle>ID: {{feedback.customerId}} | Consumer: {{feedback.consumerNumber}}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{feedback.description}}</p>
+          <small class="date">Submitted: {{formatDate(feedback.createdAt!)}}</small>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div *ngIf="feedbacks.length === 0" class="no-feedback">
+      <mat-icon>feedback</mat-icon>
+      <p>No feedbacks available</p>
+    </div>
+  </div>
+</div>

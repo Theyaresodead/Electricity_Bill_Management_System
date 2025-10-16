@@ -1,0 +1,162 @@
+<div class="register-complaint-page">
+  <app-header [showUserMenu]="true"></app-header>
+  
+  <div class="complaint-container">
+    <div class="complaint-content">
+      <!-- Header Section -->
+      <div class="complaint-header">
+        <div class="header-card gov-card">
+          <div class="header-content">
+            <div class="header-icon">📝</div>
+            <div class="header-text">
+              <h1>Register Complaint</h1>
+              <p>Report service issues and get quick resolution</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complaint Form -->
+      <div class="form-section gov-card">
+        <h3>Complaint Details</h3>
+        <form (ngSubmit)="submitComplaint()" #complaintForm="ngForm" class="complaint-form">
+          <div class="form-row">
+            <div class="gov-form-field">
+              <label for="type">Complaint Type *</label>
+              <select 
+                id="type"
+                [(ngModel)]="complaint.type" 
+                name="type" 
+                required
+                (change)="onComplaintTypeChange()">
+                <option value="">Select complaint type</option>
+                <option *ngFor="let type of complaintTypes" [value]="type.value">
+                  {{type.label}}
+                </option>
+              </select>
+            </div>
+            
+            <div class="gov-form-field">
+              <label for="category">Category *</label>
+              <select 
+                id="category"
+                [(ngModel)]="complaint.category" 
+                name="category" 
+                required
+                [disabled]="!complaint.type">
+                <option value="">Select category</option>
+                <option *ngFor="let category of availableCategories" [value]="category">
+                  {{category}}
+                </option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="gov-form-field">
+            <label for="description">Description *</label>
+            <textarea 
+              id="description"
+              [(ngModel)]="complaint.description" 
+              name="description" 
+              required
+              rows="4"
+              placeholder="Please provide detailed description of your complaint (minimum 10 characters)"></textarea>
+            <small class="char-count">{{complaint.description.length}} characters</small>
+          </div>
+          
+          <div class="form-row">
+            <div class="gov-form-field">
+              <label for="contactMethod">Preferred Contact Method *</label>
+              <select 
+                id="contactMethod"
+                [(ngModel)]="complaint.contactMethod" 
+                name="contactMethod" 
+                required>
+                <option value="email">Email</option>
+                <option value="phone">Phone</option>
+                <option value="sms">SMS</option>
+              </select>
+            </div>
+            
+            <div class="gov-form-field">
+              <label for="contactDetails">Contact Details *</label>
+              <input 
+                id="contactDetails"
+                type="text" 
+                [(ngModel)]="complaint.contactDetails" 
+                name="contactDetails" 
+                required
+                [placeholder]="complaint.contactMethod === 'email' ? 'Enter email address' : 'Enter phone number'">
+            </div>
+          </div>
+          
+          <!-- Estimated Resolution Time -->
+          <div *ngIf="complaint.type" class="resolution-info">
+            <div class="info-card">
+              <mat-icon>schedule</mat-icon>
+              <div>
+                <strong>Estimated Resolution Time</strong>
+                <p>{{getEstimatedResolutionTime(complaint.type)}}</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <button 
+              type="button" 
+              class="gov-btn gov-btn-secondary" 
+              (click)="goBack()">
+              <mat-icon>arrow_back</mat-icon>
+              Back
+            </button>
+            <button 
+              type="button" 
+              class="gov-btn gov-btn-secondary" 
+              (click)="resetForm()">
+              <mat-icon>refresh</mat-icon>
+              Reset
+            </button>
+            <button 
+              type="submit" 
+              class="gov-btn gov-btn-primary" 
+              [disabled]="!complaintForm.valid || submitting">
+              <mat-icon *ngIf="submitting">hourglass_empty</mat-icon>
+              <mat-icon *ngIf="!submitting">send</mat-icon>
+              {{submitting ? 'Submitting...' : 'Submit Complaint'}}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Help Section -->
+      <div class="help-section gov-card">
+        <h3>Need Immediate Help?</h3>
+        <div class="help-grid">
+          <div class="help-item">
+            <mat-icon>phone</mat-icon>
+            <div>
+              <strong>Emergency Helpline</strong>
+              <p>Call 1912 for urgent issues</p>
+            </div>
+          </div>
+          <div class="help-item">
+            <mat-icon>chat</mat-icon>
+            <div>
+              <strong>Live Chat</strong>
+              <p>Available 24x7 for instant support</p>
+            </div>
+          </div>
+          <div class="help-item">
+            <mat-icon>email</mat-icon>
+            <div>
+              <strong>Email Support</strong>
+              <p>complaints&#64;seb.gov.in</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <app-footer></app-footer>
+</div>

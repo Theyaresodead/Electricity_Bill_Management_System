@@ -1,0 +1,15 @@
+-- Payments Table Data
+INSERT INTO payments (payment_id, consumer_number, bill_number, amount, payment_method, payment_date, status, transaction_id, created_at) 
+VALUES ('PAY-12345678', '9876543210987', 'BILL-87654321', 1200.00, 'ONLINE', '2023-12-10', 'SUCCESS', 'TXN-ABC123', NOW());
+
+INSERT INTO payments (payment_id, consumer_number, bill_number, amount, payment_method, payment_date, status, transaction_id, created_at) 
+VALUES ('PAY-87654321', '1234567890123', 'BILL-33333333', 2500.00, 'CARD', '2024-01-05', 'SUCCESS', 'TXN-DEF456', NOW());
+
+INSERT INTO payments (payment_id, consumer_number, bill_number, amount, payment_method, payment_date, status, transaction_id, created_at) 
+VALUES ('PAY-11111111', '1111222233334', 'BILL-99999999', 1450.00, 'UPI', '2023-12-12', 'SUCCESS', 'TXN-GHI789', NOW());
+
+INSERT INTO payments (payment_id, consumer_number, bill_number, amount, payment_method, payment_date, status, transaction_id, created_at) 
+VALUES ('PAY-22222222', '5555555555555', 'BILL-66666666', 7800.00, 'BANK_TRANSFER', '2023-12-08', 'SUCCESS', 'TXN-JKL012', NOW());
+
+INSERT INTO payments (payment_id, consumer_number, bill_number, amount, payment_method, payment_date, status, transaction_id, created_at) 
+VALUES ('PAY-33333333', '2222333344445', 'BILL-10101010', 2600.00, 'CASH', '2023-11-20', 'FAILED', 'TXN-MNO345', NOW());

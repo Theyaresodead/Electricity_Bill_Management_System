@@ -1,0 +1,15 @@
+-- Feedbacks Table Data
+INSERT INTO feedbacks (customer_id, customer_name, consumer_number, description, created_at) 
+VALUES ('john123', 'John Doe', '9876543210987', 'Excellent service! The online bill payment system is very convenient and user-friendly.', NOW());
+
+INSERT INTO feedbacks (customer_id, customer_name, consumer_number, description, created_at) 
+VALUES ('admin', 'Admin User', '1234567890123', 'The system works perfectly for managing customer accounts and bills.', NOW());
+
+INSERT INTO feedbacks (customer_id, customer_name, consumer_number, description, created_at) 
+VALUES ('jane456', 'Jane Smith', '1111222233334', 'Quick response time for customer support. Very satisfied with the service.', NOW());
+
+INSERT INTO feedbacks (customer_id, customer_name, consumer_number, description, created_at) 
+VALUES ('sme123', 'SME User', '5555555555555', 'Good interface for commercial accounts. Would like more detailed billing reports.', NOW());
+
+INSERT INTO feedbacks (customer_id, customer_name, consumer_number, description, created_at) 
+VALUES ('mike789', 'Mike Johnson', '2222333344445', 'The mobile app is very helpful for checking bills on the go.', NOW());

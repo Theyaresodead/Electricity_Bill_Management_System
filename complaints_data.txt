@@ -1,0 +1,12 @@
+-- Complaints Table Data
+INSERT INTO complaints (complaint_id, consumer_number, type, category, description, contact_method, contact_details, status, notes, created_at, updated_at) 
+VALUES ('CMP-12345678', '9876543210987', 'BILLING', 'HIGH', 'Incorrect billing amount charged', 'EMAIL', 'john@example.com', 'PENDING', NULL, NOW(), NOW());
+
+INSERT INTO complaints (complaint_id, consumer_number, type, category, description, contact_method, contact_details, status, notes, created_at, updated_at) 
+VALUES ('CMP-87654321', '1111222233334', 'TECHNICAL', 'MEDIUM', 'Power outage in residential area', 'PHONE', '9888777666', 'IN_PROGRESS', 'Technician assigned', NOW(), NOW());
+
+INSERT INTO complaints (complaint_id, consumer_number, type, category, description, contact_method, contact_details, status, notes, created_at, updated_at) 
+VALUES ('CMP-11111111', '5555555555555', 'CONNECTION', 'HIGH', 'New connection request for commercial unit', 'EMAIL', 'sme@ebill.com', 'RESOLVED', 'Connection established', NOW(), NOW());
+
+INSERT INTO complaints (complaint_id, consumer_number, type, category, description, contact_method, contact_details, status, notes, created_at, updated_at) 
+VALUES ('CMP-22222222', '2222333344445', 'BILLING', 'LOW', 'Request for bill payment extension', 'PHONE', '9777888999', 'PENDING', NULL, NOW(), NOW());

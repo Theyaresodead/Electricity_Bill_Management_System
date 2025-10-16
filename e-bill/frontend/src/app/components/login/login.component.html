@@ -1,0 +1,93 @@
+<div class="login-page">
+  <app-header [showUserMenu]="false"></app-header>
+  
+  <div class="login-container">
+    <div class="login-content">
+      <div class="login-card gov-card">
+        <div class="gov-card-header">
+          <h2>Secure Login Portal</h2>
+          <p>Access your electricity account securely</p>
+        </div>
+        
+        <div class="gov-card-content">
+          <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="login-form">
+            <div class="gov-form-field">
+              <label for="userId">User ID / Consumer Number</label>
+              <input 
+                id="userId"
+                type="text" 
+                [(ngModel)]="userId" 
+                name="userId" 
+                required 
+                placeholder="Enter your User ID or Consumer Number"
+                autocomplete="username">
+            </div>
+            
+            <div class="gov-form-field">
+              <label for="password">Password</label>
+              <div class="password-field">
+                <input 
+                  id="password"
+                  [type]="hidePassword ? 'password' : 'text'" 
+                  [(ngModel)]="password" 
+                  name="password" 
+                  required 
+                  placeholder="Enter your password"
+                  autocomplete="current-password">
+                <button 
+                  type="button" 
+                  class="password-toggle" 
+                  (click)="hidePassword = !hidePassword"
+                  [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'">
+                  <mat-icon>{{hidePassword ? 'visibility' : 'visibility_off'}}</mat-icon>
+                </button>
+              </div>
+            </div>
+            
+            <button 
+              type="submit" 
+              class="gov-btn gov-btn-primary full-width" 
+              [disabled]="!loginForm.valid || isLoading">
+              <mat-icon *ngIf="isLoading">hourglass_empty</mat-icon>
+              <mat-icon *ngIf="!isLoading">login</mat-icon>
+              {{isLoading ? 'Signing In...' : 'Sign In Securely'}}
+            </button>
+          </form>
+          
+          <div class="login-footer">
+            <p>New to our portal? <a routerLink="/register" class="register-link">Create Account</a></p>
+            <div class="help-links">
+              <a href="#" (click)="$event.preventDefault()">Forgot Password?</a>
+              <span>|</span>
+              <a href="#" (click)="$event.preventDefault()">Need Help?</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="login-info">
+        <div class="info-card gov-card">
+          <h3>🔒 Secure Access</h3>
+          <ul>
+            <li>✓ 256-bit SSL Encryption</li>
+            <li>✓ Multi-factor Authentication</li>
+            <li>✓ Session Timeout Protection</li>
+            <li>✓ Fraud Detection System</li>
+          </ul>
+        </div>
+        
+        <div class="info-card gov-card">
+          <h3>📞 24x7 Support</h3>
+          <ul>
+            <li>Helpline: <strong>1912</strong></li>
+            <li>Email: support&#64;seb.gov.in</li>
+            <li>WhatsApp: +91-9876543210</li>
+            <li>SMS: 56060</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <app-footer></app-footer>
+</div>

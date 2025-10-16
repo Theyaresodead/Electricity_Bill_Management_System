@@ -1,0 +1,174 @@
+<div class="register-page">
+  <app-header [showUserMenu]="false"></app-header>
+  
+  <div class="register-container">
+    <div class="register-content">
+      <div class="register-card gov-card">
+        <div class="gov-card-header">
+          <h2>New Consumer Registration</h2>
+          <p>Register for electricity services with State Electricity Board</p>
+        </div>
+        
+        <div class="gov-card-content">
+          <form (ngSubmit)="onRegister()" #registerForm="ngForm" class="register-form">
+            <div class="form-row">
+              <div class="gov-form-field">
+                <label for="consumerNumber">Consumer Number *</label>
+                <input 
+                  id="consumerNumber"
+                  type="text" 
+                  [(ngModel)]="customer.consumerNumber" 
+                  name="consumerNumber" 
+                  required 
+                  maxlength="13"
+                  placeholder="Enter 13-digit consumer number"
+                  (input)="validateConsumerNumber($event)">
+                <div class="error-message" *ngIf="consumerNumberError">{{consumerNumberError}}</div>
+              </div>
+              
+              <div class="gov-form-field">
+                <label for="fullName">Full Name *</label>
+                <input 
+                  id="fullName"
+                  type="text" 
+                  [(ngModel)]="customer.fullName" 
+                  name="fullName" 
+                  required 
+                  maxlength="50"
+                  placeholder="Enter your full name"
+                  (input)="validateName($event)">
+                <div class="error-message" *ngIf="nameError">{{nameError}}</div>
+              </div>
+            </div>
+            
+            <div class="gov-form-field">
+              <label for="address">Address *</label>
+              <textarea 
+                id="address"
+                [(ngModel)]="customer.address" 
+                name="address" 
+                required 
+                rows="3"
+                placeholder="Enter your complete address (minimum 10 characters)"
+                (blur)="validateAddress()"></textarea>
+              <small class="field-help">Minimum 10 characters required</small>
+              <div class="error-message" *ngIf="addressError">{{addressError}}</div>
+            </div>
+            
+            <div class="form-row">
+              <div class="gov-form-field">
+                <label for="email">Email Address *</label>
+                <input 
+                  id="email"
+                  type="email" 
+                  [(ngModel)]="customer.email" 
+                  name="email" 
+                  required
+                  placeholder="Enter your email address"
+                  (blur)="validateEmail()">
+                <small class="field-help">Must be a valid email format</small>
+                <div class="error-message" *ngIf="emailError">{{emailError}}</div>
+              </div>
+              
+              <div class="gov-form-field">
+                <label for="mobileNumber">Mobile Number *</label>
+                <input 
+                  id="mobileNumber"
+                  type="text" 
+                  [(ngModel)]="customer.mobileNumber" 
+                  name="mobileNumber" 
+                  required 
+                  maxlength="10"
+                  placeholder="Enter 10-digit mobile number"
+                  (input)="validateMobile($event)">
+                <div class="error-message" *ngIf="mobileError">{{mobileError}}</div>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="gov-form-field">
+                <label for="customerType">Customer Type *</label>
+                <select id="customerType" [(ngModel)]="customer.customerType" name="customerType" required>
+                  <option value="">Select customer type</option>
+                  <option value="RESIDENTIAL">Residential</option>
+                  <option value="COMMERCIAL">Commercial</option>
+                </select>
+              </div>
+              
+              <div class="gov-form-field">
+                <label for="electricalSection">Electrical Section *</label>
+                <select id="electricalSection" [(ngModel)]="customer.electricalSection" name="electricalSection" required>
+                  <option value="">Select section</option>
+                  <option value="Office">Office</option>
+                  <option value="Region">Region</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="gov-form-field">
+              <label for="userId">User ID *</label>
+              <input 
+                id="userId"
+                type="text" 
+                [(ngModel)]="customer.userId" 
+                name="userId" 
+                required 
+                minlength="5" 
+                maxlength="20"
+                placeholder="Enter user ID (5-20 characters)"
+                (blur)="validateUserId()">
+              <small class="field-help">Unique identifier for login (5-20 characters)</small>
+              <div class="error-message" *ngIf="userIdError">{{userIdError}}</div>
+            </div>
+            
+            <div class="form-row">
+              <div class="gov-form-field">
+                <label for="password">Password *</label>
+                <input 
+                  id="password"
+                  type="password" 
+                  [(ngModel)]="customer.password" 
+                  name="password" 
+                  required 
+                  minlength="8"
+                  placeholder="Enter password (min 8 characters)"
+                  (input)="validatePassword()">
+                <small class="field-help">Minimum 8 characters with uppercase, lowercase, number, and special character</small>
+                <div class="error-message" *ngIf="passwordError">{{passwordError}}</div>
+              </div>
+              
+              <div class="gov-form-field">
+                <label for="confirmPassword">Confirm Password *</label>
+                <input 
+                  id="confirmPassword"
+                  type="password" 
+                  [(ngModel)]="customer.confirmPassword" 
+                  name="confirmPassword" 
+                  required
+                  placeholder="Confirm your password"
+                  (input)="validateConfirmPassword()">
+                <small class="field-help">Must match the password entered above</small>
+                <div class="error-message" *ngIf="confirmPasswordError">{{confirmPasswordError}}</div>
+              </div>
+            </div>
+            
+            <button 
+              type="submit" 
+              class="gov-btn gov-btn-primary full-width" 
+              [disabled]="isSubmitting || !registerForm.valid || customer.password !== customer.confirmPassword">
+              <mat-icon *ngIf="isSubmitting">hourglass_empty</mat-icon>
+              <mat-icon *ngIf="!isSubmitting">person_add</mat-icon>
+              {{isSubmitting ? 'Registering...' : 'Register Account'}}
+            </button>
+          </form>
+          
+          <div class="register-footer">
+            <p>Already have an account? <a routerLink="/login" class="login-link">Sign In Here</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <app-footer></app-footer>
+</div>

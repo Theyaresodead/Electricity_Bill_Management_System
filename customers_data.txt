@@ -1,0 +1,15 @@
+-- Customers Table Data
+INSERT INTO customers (consumer_number, full_name, address, email, mobile_number, customer_type, electrical_section, user_id, password, role, connection_status, created_at) 
+VALUES ('1234567890123', 'Admin User', '123 Admin Street', 'admin@ebill.com', '9876543210', 'RESIDENTIAL', 'Main Office', 'admin', 'hello', 'ADMIN', 'ACTIVE', NOW());
+
+INSERT INTO customers (consumer_number, full_name, address, email, mobile_number, customer_type, electrical_section, user_id, password, role, connection_status, created_at) 
+VALUES ('9876543210987', 'John Doe', '456 Customer Lane', 'john@example.com', '9123456789', 'RESIDENTIAL', 'Zone A', 'john123', 'hello', 'CUSTOMER', 'ACTIVE', NOW());
+
+INSERT INTO customers (consumer_number, full_name, address, email, mobile_number, customer_type, electrical_section, user_id, password, role, connection_status, created_at) 
+VALUES ('5555555555555', 'SME User', '789 SME Road', 'sme@ebill.com', '9555555555', 'COMMERCIAL', 'Technical', 'sme123', 'hello', 'SME', 'ACTIVE', NOW());
+
+INSERT INTO customers (consumer_number, full_name, address, email, mobile_number, customer_type, electrical_section, user_id, password, role, connection_status, created_at) 
+VALUES ('1111222233334', 'Jane Smith', '321 Oak Avenue', 'jane@example.com', '9888777666', 'RESIDENTIAL', 'Zone B', 'jane456', 'hello', 'CUSTOMER', 'ACTIVE', NOW());
+
+INSERT INTO customers (consumer_number, full_name, address, email, mobile_number, customer_type, electrical_section, user_id, password, role, connection_status, created_at) 
+VALUES ('2222333344445', 'Mike Johnson', '654 Pine Street', 'mike@example.com', '9777888999', 'COMMERCIAL', 'Zone C', 'mike789', 'hello', 'CUSTOMER', 'ACTIVE', NOW());

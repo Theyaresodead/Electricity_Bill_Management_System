@@ -1,0 +1,167 @@
+<div class="payment-page">
+  <app-header [showUserMenu]="true"></app-header>
+  
+  <div class="payment-container">
+    <div class="payment-content">
+      <!-- Header Section -->
+      <div class="payment-header">
+        <div class="header-card gov-card">
+          <div class="header-content">
+            <div class="header-icon">💳</div>
+            <div class="header-text">
+              <h1>Secure Payment</h1>
+              <p>Complete your electricity bill payment securely</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="payment-layout">
+        <!-- Payment Summary -->
+        <div class="payment-summary gov-card">
+          <h3>Payment Summary</h3>
+          <div class="summary-details">
+            <div class="summary-item">
+              <span class="label">Selected Bills:</span>
+              <span class="value">{{selectedBills.length}} bills</span>
+            </div>
+            <div class="summary-item total">
+              <span class="label">Total Amount:</span>
+              <span class="value">₹{{totalAmount}}</span>
+            </div>
+          </div>
+          
+          <div class="security-info">
+            <div class="security-item">
+              <mat-icon>security</mat-icon>
+              <span>256-bit SSL Encryption</span>
+            </div>
+            <div class="security-item">
+              <mat-icon>verified_user</mat-icon>
+              <span>PCI DSS Compliant</span>
+            </div>
+            <div class="security-item">
+              <mat-icon>lock</mat-icon>
+              <span>Secure Payment Gateway</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Form -->
+        <div class="payment-form-section gov-card">
+          <h3>Payment Details</h3>
+          <form (ngSubmit)="processPayment()" #paymentForm="ngForm" class="payment-form">
+            <div class="gov-form-field">
+              <label for="cardHolderName">Cardholder Name *</label>
+              <input 
+                id="cardHolderName"
+                type="text" 
+                [(ngModel)]="payment.cardHolderName" 
+                name="cardHolderName" 
+                required
+                placeholder="Enter name as on card"
+                autocomplete="cc-name">
+            </div>
+            
+            <div class="gov-form-field">
+              <label for="cardNumber">Card Number *</label>
+              <input 
+                id="cardNumber"
+                type="text" 
+                [(ngModel)]="payment.cardNumber" 
+                name="cardNumber" 
+                required
+                placeholder="1234 5678 9012 3456"
+                maxlength="19"
+                autocomplete="cc-number">
+            </div>
+            
+            <div class="form-row">
+              <div class="gov-form-field">
+                <label for="expiryDate">Expiry Date *</label>
+                <input 
+                  id="expiryDate"
+                  type="text" 
+                  [(ngModel)]="payment.expiryDate" 
+                  name="expiryDate" 
+                  required
+                  placeholder="MM/YY"
+                  maxlength="5"
+                  autocomplete="cc-exp">
+              </div>
+              
+              <div class="gov-form-field">
+                <label for="cvv">CVV *</label>
+                <input 
+                  id="cvv"
+                  type="password" 
+                  [(ngModel)]="payment.cvv" 
+                  name="cvv" 
+                  required
+                  placeholder="123"
+                  maxlength="4"
+                  autocomplete="cc-csc">
+              </div>
+            </div>
+            
+            <div class="payment-methods">
+              <h4>Accepted Payment Methods</h4>
+              <div class="method-icons">
+                <div class="method-icon visa">VISA</div>
+                <div class="method-icon mastercard">MC</div>
+                <div class="method-icon rupay">RuPay</div>
+                <div class="method-icon upi">UPI</div>
+              </div>
+            </div>
+            
+            <div class="terms-section">
+              <label class="terms-checkbox">
+                <input type="checkbox" required>
+                <span>I agree to the <a href="#" (click)="$event.preventDefault()">Terms & Conditions</a> and <a href="#" (click)="$event.preventDefault()">Privacy Policy</a></span>
+              </label>
+            </div>
+            
+            <button 
+              type="submit" 
+              class="gov-btn gov-btn-primary full-width payment-btn" 
+              [disabled]="!paymentForm.valid || processing">
+              <mat-icon *ngIf="processing">hourglass_empty</mat-icon>
+              <mat-icon *ngIf="!processing">payment</mat-icon>
+              {{processing ? 'Processing Payment...' : 'Pay ₹' + totalAmount}}
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Help Section -->
+      <div class="help-section gov-card">
+        <h3>Need Help?</h3>
+        <div class="help-grid">
+          <div class="help-item">
+            <mat-icon>phone</mat-icon>
+            <div>
+              <strong>24x7 Helpline</strong>
+              <p>Call 1912 for payment assistance</p>
+            </div>
+          </div>
+          <div class="help-item">
+            <mat-icon>email</mat-icon>
+            <div>
+              <strong>Email Support</strong>
+              <p>payments&#64;seb.gov.in</p>
+            </div>
+          </div>
+          <div class="help-item">
+            <mat-icon>chat</mat-icon>
+            <div>
+              <strong>Live Chat</strong>
+              <p>Available 24x7 for instant help</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <app-footer></app-footer>
+</div>

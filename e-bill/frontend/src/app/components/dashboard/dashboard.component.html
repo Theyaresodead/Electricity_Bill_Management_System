@@ -1,0 +1,147 @@
+<div class="dashboard-page">
+  <app-header [showUserMenu]="true"></app-header>
+  
+  <div class="dashboard-container">
+    <div class="dashboard-content">
+      <!-- Welcome Section -->
+      <div class="welcome-section">
+        <div class="welcome-card gov-card">
+          <div class="welcome-header">
+            <div class="welcome-icon">👋</div>
+            <div class="welcome-text">
+              <h2>Welcome, {{currentUser?.name || 'Customer'}}</h2>
+              <p>Consumer ID: {{profile?.consumerNumber || 'Loading...'}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <h3>Quick Actions</h3>
+        <div class="actions-grid">
+          <button class="action-card" (click)="router.navigate(['/bills'])">
+            <mat-icon>receipt_long</mat-icon>
+            <span>View Bills</span>
+            <p>Check your electricity bills</p>
+          </button>
+          
+          <button class="action-card" (click)="router.navigate(['/payment'])">
+            <mat-icon>payment</mat-icon>
+            <span>Make Payment</span>
+            <p>Pay your electricity bill</p>
+          </button>
+          
+          <button class="action-card" (click)="router.navigate(['/register-complaint'])">
+            <mat-icon>report_problem</mat-icon>
+            <span>Register Complaint</span>
+            <p>Report service issues</p>
+          </button>
+          
+          <button class="action-card" (click)="router.navigate(['/complaints'])">
+            <mat-icon>support_agent</mat-icon>
+            <span>Track Complaints</span>
+            <p>View complaint status</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Cards -->
+      <div class="dashboard-cards">
+        <!-- Current Bill Card -->
+        <div class="dashboard-card gov-card">
+          <div class="card-header">
+            <mat-icon>receipt</mat-icon>
+            <h3>Current Bill</h3>
+          </div>
+          <div class="card-content">
+            <div *ngIf="currentBill; else noBill" class="bill-info">
+              <div class="bill-amount">
+                <span class="amount">₹{{currentBill.amount}}</span>
+                <span class="due-date">Due: {{currentBill.dueDate | date:'dd/MM/yyyy'}}</span>
+              </div>
+              <div class="bill-details">
+                <p><strong>Bill Period:</strong> {{currentBill.billMonth || currentBill.billingPeriod}}</p>
+                <p><strong>Units:</strong> {{currentBill.unitsConsumed || 'N/A'}} kWh</p>
+              </div>
+              <button class="gov-btn gov-btn-primary" (click)="router.navigate(['/payment'])">
+                Pay Now
+              </button>
+            </div>
+            <ng-template #noBill>
+              <div class="no-bill">
+                <mat-icon>check_circle</mat-icon>
+                <p>No pending bills</p>
+                <small>All bills are paid</small>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="dashboard-card gov-card">
+          <div class="card-header">
+            <mat-icon>person</mat-icon>
+            <h3>Profile Information</h3>
+          </div>
+          <div class="card-content">
+            <div *ngIf="profile; else loadingProfile" class="profile-info">
+              <div class="profile-item">
+                <span class="label">Name:</span>
+                <span class="value">{{profile.fullName}}</span>
+              </div>
+              <div class="profile-item">
+                <span class="label">Consumer Number:</span>
+                <span class="value">{{profile.consumerNumber}}</span>
+              </div>
+              <div class="profile-item">
+                <span class="label">Mobile:</span>
+                <span class="value">{{profile.mobileNumber}}</span>
+              </div>
+              <div class="profile-item">
+                <span class="label">Email:</span>
+                <span class="value">{{profile.email}}</span>
+              </div>
+              <div class="profile-item">
+                <span class="label">Type:</span>
+                <span class="value">{{profile.customerType}}</span>
+              </div>
+            </div>
+            <ng-template #loadingProfile>
+              <div class="loading">
+                <mat-icon>hourglass_empty</mat-icon>
+                <p>Loading profile...</p>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+
+        <!-- Services Card -->
+        <div class="dashboard-card gov-card">
+          <div class="card-header">
+            <mat-icon>electrical_services</mat-icon>
+            <h3>Services</h3>
+          </div>
+          <div class="card-content">
+            <div class="services-list">
+              <a routerLink="/bills" class="service-item">
+                <mat-icon>history</mat-icon>
+                <span>Bill History</span>
+              </a>
+              <a routerLink="/feedback" class="service-item">
+                <mat-icon>feedback</mat-icon>
+                <span>Feedback</span>
+              </a>
+              <a routerLink="/feedback-list" class="service-item">
+                <mat-icon>rate_review</mat-icon>
+                <span>View Feedback</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <app-footer></app-footer>
+</div>

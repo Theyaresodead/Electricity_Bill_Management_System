@@ -1,0 +1,124 @@
+<div class="home-container">
+  <app-header [showUserMenu]="false"></app-header>
+  
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">Digital India Initiative</h1>
+        <h2 class="hero-subtitle">Online Electricity Bill Management Portal</h2>
+        <p class="hero-description">
+          Experience seamless electricity bill management with our secure, user-friendly digital platform. 
+          Pay bills, track consumption, register complaints, and access all services online.
+        </p>
+        <div class="hero-actions">
+          <button class="gov-btn gov-btn-primary" (click)="navigateToLogin()">
+            <mat-icon>login</mat-icon>
+            Login to Portal
+          </button>
+          <button class="gov-btn gov-btn-secondary" (click)="navigateToRegister()">
+            <mat-icon>person_add</mat-icon>
+            New Registration
+          </button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-icon">⚡</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Digital Services</h2>
+        <p>Comprehensive electricity services at your fingertips</p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card gov-card fade-in">
+          <div class="service-icon">💳</div>
+          <h3>Online Bill Payment</h3>
+          <p>Pay your electricity bills instantly through multiple payment gateways with complete security</p>
+          <ul>
+            <li>✓ Credit/Debit Cards</li>
+            <li>✓ Net Banking</li>
+            <li>✓ UPI Payments</li>
+            <li>✓ Digital Wallets</li>
+          </ul>
+        </div>
+        
+        <div class="service-card gov-card fade-in">
+          <div class="service-icon">📊</div>
+          <h3>Bill Management</h3>
+          <p>Access and manage all your electricity bills and consumption history in one place</p>
+          <ul>
+            <li>✓ View Current Bills</li>
+            <li>✓ Download Bill Copies</li>
+            <li>✓ Payment History</li>
+            <li>✓ Consumption Analytics</li>
+          </ul>
+        </div>
+        
+        <div class="service-card gov-card fade-in">
+          <div class="service-icon">🔧</div>
+          <h3>Customer Support</h3>
+          <p>Register complaints, track status, and get quick resolution for all your electricity related issues</p>
+          <ul>
+            <li>✓ Online Complaint Registration</li>
+            <li>✓ Real-time Status Tracking</li>
+            <li>✓ 24x7 Helpline Support</li>
+            <li>✓ Priority Resolution</li>
+          </ul>
+        </div>
+        
+        <div class="service-card gov-card fade-in">
+          <div class="service-icon">🏠</div>
+          <h3>Connection Services</h3>
+          <p>Apply for new connections, modifications, and manage your electricity connection seamlessly</p>
+          <ul>
+            <li>✓ New Connection Application</li>
+            <li>✓ Load Enhancement</li>
+            <li>✓ Connection Transfer</li>
+            <li>✓ Disconnection Requests</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Actions Section -->
+  <section class="quick-actions-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Quick Actions</h2>
+        <p>Access frequently used services</p>
+      </div>
+      
+      <div class="quick-actions-grid">
+        <button class="quick-action-btn" (click)="navigateToFeedback()">
+          <mat-icon>feedback</mat-icon>
+          <span>Submit Feedback</span>
+        </button>
+        
+        <button class="quick-action-btn" (click)="navigateToFeedbackList()">
+          <mat-icon>reviews</mat-icon>
+          <span>View Feedbacks</span>
+        </button>
+        
+        <button class="quick-action-btn">
+          <mat-icon>phone</mat-icon>
+          <span>Emergency: 1912</span>
+        </button>
+        
+        <button class="quick-action-btn">
+          <mat-icon>info</mat-icon>
+          <span>Tariff Information</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <app-footer></app-footer>
+</div>
